@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&display=swap');
+
+
+@font-face {
+  font-family: 'Sugarloaf';
+  src: url('/fonts/Sugarloaf-Black-Regular.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@theme {
+  --font-sans: "Sugarloaf", "Fredoka", ui-sans-serif, system-ui, sans-serif;
+
+  --color-space-blue: #050A18;
+  --color-deep-space: #02040A;
+  --color-math-orange: #FF8C42;
+  --color-math-pink: #FF3AF2;
+  --color-math-purple: #8E44AD;
+  --color-glass-white: rgb(255 255 255 / 0.1);
+  --color-glass-border: rgb(255 255 255 / 0.2);
+  --color-orange-700: #c2410c;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+
+* {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-space-blue);
+  color: white;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(142, 68, 173, 0.15) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 58, 242, 0.1) 0%, transparent 20%);
+}
+
+
+.btn-primary {
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-math-orange);
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  transition-property: transform;
+  transition-duration: 200ms;
+  border-bottom-width: 4px;
+  border-bottom-color: var(--color-orange-700);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.glass-card {
+  background-color: var(--color-glass-white);
+  backdrop-filter: blur(12px);
+  border-width: 1px;
+  border-color: var(--color-glass-border);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+.text-title {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 700;
+  background-image: linear-gradient(to right, var(--color-math-pink), var(--color-math-orange));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07));
+}
+
+@media (min-width: 768px) {
+  .text-title {
+    font-size: 4.5rem;
+  }
+}
+
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep-space);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
